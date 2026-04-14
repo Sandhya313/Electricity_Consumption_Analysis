@@ -1,0 +1,29 @@
+-- Create table
+CREATE TABLE consumption (
+    state VARCHAR(50),
+    region VARCHAR(10),
+    latitude FLOAT,
+    longitude FLOAT,
+    date DATE,
+    consumption FLOAT
+);
+
+-- Total consumption by state
+SELECT state, SUM(consumption) AS total
+FROM consumption
+GROUP BY state;
+
+-- Region-wise consumption
+SELECT region, SUM(consumption) AS total
+FROM consumption
+GROUP BY region;
+
+-- Monthly consumption
+SELECT MONTH(date) AS month, SUM(consumption)
+FROM consumption
+GROUP BY month;
+
+-- Year-wise consumption
+SELECT YEAR(date) AS year, SUM(consumption)
+FROM consumption
+GROUP BY year;
